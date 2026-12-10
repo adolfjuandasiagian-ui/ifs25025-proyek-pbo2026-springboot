@@ -63,8 +63,8 @@ public class SecurityConfig {
         http.authorizeHttpRequests(authorize -> authorize.anyRequest().permitAll())
                 .formLogin(form -> form.disable())
                 .httpBasic(basic -> basic.disable())
-                .csrf(csrf -> csrf.ignoringRequestMatchers(
-                        request -> "uidl".equals(request.getParameter("v-r"))));
+                // Vaadin memiliki proteksi CSRF sendiri; semua request internal (uidl, heartbeat, push) dilewati.
+                .csrf(csrf -> csrf.disable());
         return http.build();
     }
 }
