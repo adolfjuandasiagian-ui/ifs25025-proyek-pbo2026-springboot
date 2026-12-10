@@ -1,0 +1,9 @@
+package com.cekdulu.framework.api;
+
+import java.util.List;
+
+public record ApiError(String error, List<String> details) {
+    public ApiError {
+        details = List.copyOf(details);
+    }
+}

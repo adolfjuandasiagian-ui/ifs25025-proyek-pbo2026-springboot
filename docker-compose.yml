@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-cekdulu}
+      POSTGRES_USER: ${DB_USERNAME:-cekdulu}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-cekdulu-local-only}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - cekdulu-postgres:/var/lib/postgresql/data
+
+volumes:
+  cekdulu-postgres:
