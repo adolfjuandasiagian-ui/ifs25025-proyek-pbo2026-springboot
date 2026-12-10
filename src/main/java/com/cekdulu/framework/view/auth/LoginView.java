@@ -42,11 +42,13 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         usernameField.setRequired(true);
         usernameField.setId("login-username");
         usernameField.setAutocomplete(Autocomplete.USERNAME);
+        usernameField.getElement().setProperty("name", "username");
 
         PasswordField passwordField = new PasswordField("Password");
         passwordField.setRequired(true);
         passwordField.setId("login-password");
         passwordField.setAutocomplete(Autocomplete.CURRENT_PASSWORD);
+        passwordField.getElement().setProperty("name", "password");
 
         Checkbox rememberUsername = new Checkbox("Ingat username di perangkat ini");
         rememberUsername.addClassName("login-remember-option");
