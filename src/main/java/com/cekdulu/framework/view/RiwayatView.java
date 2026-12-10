@@ -76,7 +76,7 @@ public class RiwayatView extends VerticalLayout {
         search.setWidthFull();
         riskFilter.setLabel("Tingkat risiko");
         riskFilter.setItems(TingkatRisiko.values());
-        riskFilter.setItemLabelGenerator(TingkatRisiko::getLabel);
+        riskFilter.setItemLabelGenerator(risiko -> risiko == null ? "Semua risiko" : risiko.getLabel());
         riskFilter.setEmptySelectionAllowed(true);
         riskFilter.setEmptySelectionCaption("Semua risiko");
         riskFilter.setWidthFull();

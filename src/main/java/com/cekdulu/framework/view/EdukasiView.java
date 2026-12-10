@@ -50,7 +50,7 @@ public class EdukasiView extends VerticalLayout {
 
         categoryFilter.setLabel("Jenis modus");
         categoryFilter.setItems(JenisPenipuan.values());
-        categoryFilter.setItemLabelGenerator(JenisPenipuan::getLabel);
+        categoryFilter.setItemLabelGenerator(jenis -> jenis == null ? "Semua modus" : jenis.getLabel());
         categoryFilter.setEmptySelectionAllowed(true);
         categoryFilter.setEmptySelectionCaption("Semua modus");
         categoryFilter.setWidthFull();
