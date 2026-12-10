@@ -2,6 +2,9 @@ package com.cekdulu.domain;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+
 import org.junit.jupiter.api.Test;
 
 import com.cekdulu.adapter.security.BcryptPasswordHasher;
@@ -29,5 +32,23 @@ class PasswordHasherTest {
     @Test
     void passwordKosongDitolak() {
         assertThrows(ValidationException.class, () -> hasher.hash(" "));
+        assertThrows(ValidationException.class, () -> hasher.hash(null));
+    }
+
+    @Test
+    void mendukungHashSha256LamaSelamaMasaMigrasi() throws Exception {
+        String legacyHash = java.util.HexFormat.of().formatHex(
+                MessageDigest.getInstance("SHA-256")
+                        .digest("rahasia123".getBytes(StandardCharsets.UTF_8)));
+
+        assertTrue(hasher.needsRehash(legacyHash));
+        assertTrue(hasher.matches("rahasia123", legacyHash));
+        assertFalse(hasher.matches("salah", legacyHash));
+        assertFalse(hasher.matches(null, legacyHash));
+        assertFalse(hasher.matches("rahasia123", null));
+        assertFalse(hasher.matches("rahasia123", " "));
+        assertFalse(hasher.needsRehash(null));
+        assertFalse(hasher.needsRehash("bukan-hash"));
+        assertFalse(hasher.needsRehash(hasher.hash("rahasia123")));
     }
 }

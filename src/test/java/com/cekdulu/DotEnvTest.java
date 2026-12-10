@@ -2,6 +2,7 @@ package com.cekdulu;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -19,17 +20,20 @@ class DotEnvTest {
     void loadsQuotedValuesAndPreservesExistingProperties() throws IOException {
         String loadedKey = "CEKDULU_TEST_" + UUID.randomUUID().toString().replace("-", "");
         String existingKey = loadedKey + "_EXISTING";
+        String doubleQuotedKey = loadedKey + "_DOUBLE";
         System.setProperty(existingKey, "existing");
         Path envFile = tempDirectory.resolve("isolated.env");
         Files.writeString(envFile, "# comment\n\n" + loadedKey + " = 'value=with-equals'\n"
-                + existingKey + "=replacement\n");
+                + existingKey + "=replacement\n" + doubleQuotedKey + "=\"quoted value\"\n");
         try {
             DotEnv.load(envFile);
             assertEquals("value=with-equals", System.getProperty(loadedKey));
             assertEquals("existing", System.getProperty(existingKey));
+            assertEquals("quoted value", System.getProperty(doubleQuotedKey));
         } finally {
             System.clearProperty(loadedKey);
             System.clearProperty(existingKey);
+            System.clearProperty(doubleQuotedKey);
         }
     }
 
@@ -40,6 +44,10 @@ class DotEnvTest {
         Files.writeString(envFile, "INVALID_LINE\n");
 
         assertThrows(IllegalArgumentException.class, () -> DotEnv.load(envFile));
+        Files.writeString(envFile, "=value\n");
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class, () -> DotEnv.load(envFile));
+        assertTrue(exception.getMessage().contains("Nama variabel kosong"));
     }
 
     @Test

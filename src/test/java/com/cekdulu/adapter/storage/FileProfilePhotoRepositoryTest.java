@@ -3,10 +3,12 @@ package com.cekdulu.adapter.storage;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 
 import javax.imageio.ImageIO;
@@ -51,6 +53,44 @@ class FileProfilePhotoRepositoryTest {
     void menolakFotoYangMelebihiBatasUnggah() {
         assertThrows(ValidationException.class,
                 () -> repository.save(12, new byte[IProfilePhotoRepository.MAX_UPLOAD_BYTES + 1]));
+    }
+
+    @Test
+    void memvalidasiAkunDanIsiUnggahan() {
+        assertThrows(ValidationException.class, () -> repository.save(0, imageBytes("png")));
+        assertThrows(ValidationException.class, () -> repository.save(-1, imageBytes("png")));
+        assertThrows(ValidationException.class, () -> repository.save(12, null));
+        assertThrows(ValidationException.class, () -> repository.save(12, new byte[0]));
+    }
+
+    @Test
+    void menolakFormatGambarYangTidakDidukung() throws IOException {
+        assertThrows(ValidationException.class, () -> repository.save(12, imageBytes("gif")));
+    }
+
+    @Test
+    void pathKosongTidakAdaDanTidakValidDitanganiDenganAman() throws IOException {
+        assertTrue(repository.findByPath(null).isEmpty());
+        assertTrue(repository.findByPath(" ").isEmpty());
+        assertTrue(repository.findByPath("user-12.png").isEmpty());
+        assertThrows(IOException.class, () -> repository.findByPath("../user-12.png"));
+        assertThrows(IOException.class, () -> repository.findByPath("other.png"));
+    }
+
+    @Test
+    void fileTersimpanYangMelebihiBatasDitolak() throws IOException {
+        Files.write(tempDirectory.resolve("user-12.png"), new byte[25 * 1024 * 1024 + 1]);
+
+        assertThrows(IOException.class, () -> repository.findByPath("user-12.png"));
+    }
+
+    @Test
+    void menyimpanUlangFotoMenggantiFileLama() throws IOException {
+        String path = repository.save(12, imageBytes("png"));
+        byte[] replacement = imageBytes("jpeg");
+
+        assertEquals(path, repository.save(12, replacement));
+        assertNotNull(repository.findByPath(path).orElseThrow());
     }
 
     private byte[] imageBytes(String format) throws IOException {

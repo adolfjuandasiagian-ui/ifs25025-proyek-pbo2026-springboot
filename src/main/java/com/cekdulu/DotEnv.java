@@ -29,7 +29,7 @@ public final class DotEnv {
                 }
 
                 int separator = entry.indexOf('=');
-                if (separator <= 0) {
+                if (separator < 0) {
                     throw new IllegalArgumentException(
                             "Format .env tidak valid pada baris " + lineNumber
                                     + "; gunakan KEY=VALUE");

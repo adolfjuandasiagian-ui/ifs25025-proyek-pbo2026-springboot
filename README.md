@@ -79,7 +79,7 @@ Jalankan seluruh tes:
 
 Laporan JaCoCo dibuat di `target/site/jacoco/`. Tes mencakup domain, use case, penyimpanan JDBC, keamanan API, dan foto profil. `pom.xml` sudah menetapkan target coverage 100% untuk instruction, branch, line, method, dan class; halaman Vaadin serta auth framework dikecualikan sesuai panduan.
 
-**Status verifikasi terakhir (9 Desember 2026):** `.\mvnw.cmd clean test` lulus dengan 39 tes. `.\mvnw.cmd clean verify -Pproduction` berhasil membangun JAR, tetapi gagal pada JaCoCo: instruction 78,43%, branch 56,28%, line 81,80%, method 81,20%, dan class 100% (target masing-masing 100%). Jadi build belum lulus gate coverage; jangan melewati gate atau mengklaim proyek sudah sepenuhnya memenuhi target.
+**Status verifikasi terakhir (10 Desember 2026):** `.\mvnw.cmd clean test` lulus dengan 82 tes. `.\mvnw.cmd verify` berhasil mengompilasi, menjalankan seluruh tes, dan membangun JAR, tetapi gagal pada gate JaCoCo: instruction 95,78%, branch 85,93%, line 95,32%, method 94,81%, dan class 100% (target masing-masing 100%). Jadi build belum lulus gate coverage; jangan melewati gate atau mengklaim proyek sudah sepenuhnya memenuhi target.
 
 Tes UI menggunakan Karibu Testing 2.7.3 untuk memverifikasi ID field login yang dipakai dalam pengujian UI.
 

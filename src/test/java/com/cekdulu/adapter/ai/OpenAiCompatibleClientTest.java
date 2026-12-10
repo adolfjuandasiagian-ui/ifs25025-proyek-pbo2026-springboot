@@ -55,6 +55,10 @@ class OpenAiCompatibleClientTest {
                 new OpenAiCompatibleClient(
                         RestClient.builder().build(), ENDPOINT, " ", "model", new ObjectMapper());
         assertThrows(AiServiceException.class, () -> withoutKey.generate("prompt"));
+        OpenAiCompatibleClient nullKey =
+                new OpenAiCompatibleClient(
+                        RestClient.builder().build(), ENDPOINT, null, "model", new ObjectMapper());
+        assertThrows(AiServiceException.class, () -> nullKey.generate("prompt"));
         server.verify();
 
         server.expect(requestTo(ENDPOINT))
@@ -72,5 +76,32 @@ class OpenAiCompatibleClientTest {
 
         assertThrows(AiServiceException.class, () -> client.generate("prompt"));
         server.verify();
+    }
+
+    @Test
+    void menolakResponsTanpaPilihanKontenAtauJsonValid() {
+        String[] bodies = {
+                "{}",
+                "{\"choices\":[]}",
+                "{\"choices\":[{\"message\":{\"content\":\" \"}}]}",
+                "{",
+                "null"
+        };
+        for (String body : bodies) {
+            server.expect(requestTo(ENDPOINT))
+                    .andRespond(withSuccess(body, MediaType.APPLICATION_JSON));
+        }
+        for (int i = 0; i < bodies.length; i++) {
+            assertThrows(AiServiceException.class, () -> client.generate("prompt"));
+        }
+        server.verify();
+    }
+
+    @Test
+    void membuatClientDenganTimeoutYangDikonfigurasi() {
+        OpenAiCompatibleClient withTimeout = new OpenAiCompatibleClient(
+                RestClient.builder(), ENDPOINT, " ", "model", 1, new ObjectMapper());
+
+        assertThrows(AiServiceException.class, () -> withTimeout.generate("prompt"));
     }
 }

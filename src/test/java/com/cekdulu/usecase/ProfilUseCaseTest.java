@@ -12,6 +12,7 @@ import com.cekdulu.adapter.repository.InMemoryUserRepository;
 import com.cekdulu.adapter.security.BcryptPasswordHasher;
 import com.cekdulu.domain.entity.Role;
 import com.cekdulu.domain.entity.User;
+import com.cekdulu.domain.exception.EntityNotFoundException;
 import com.cekdulu.domain.exception.ValidationException;
 import com.cekdulu.domain.repository.IProfilePhotoRepository;
 
@@ -69,6 +70,26 @@ class ProfilUseCaseTest {
                 () -> useCase.updateAccount(user.getId(), " ", ""));
         assertThrows(ValidationException.class,
                 () -> useCase.updateAccount(user.getId(), "Sari", "pendek"));
+    }
+
+    @Test
+    void mempertahankanPasswordUntukInputOpsionalKosongDanMencariFoto() throws Exception {
+        InMemoryUserRepository users = new InMemoryUserRepository();
+        User user = users.save(new User(0, "sari", "Sari", "existing-hash", null, Role.USER));
+        IProfilePhotoRepository photos = new EmptyProfilePhotoRepository();
+        ProfilUseCase useCase = new ProfilUseCase(users, photos, new BcryptPasswordHasher());
+
+        User unchangedPassword = useCase.updateAccount(user.getId(), "Sari", null);
+        User blankPassword = useCase.updateAccount(user.getId(), "Sari", " ");
+
+        assertEquals("existing-hash", unchangedPassword.getPasswordHash());
+        assertEquals("existing-hash", blankPassword.getPasswordHash());
+        assertTrue(useCase.profilePhoto(blankPassword).isEmpty());
+        assertThrows(IllegalArgumentException.class, () -> useCase.profilePhoto(null));
+        assertThrows(EntityNotFoundException.class,
+                () -> useCase.updateAccount(999, "Sari", null));
+        assertThrows(EntityNotFoundException.class,
+                () -> useCase.updateProfilePhoto(999, new byte[] {1}));
     }
 
     private static class EmptyProfilePhotoRepository implements IProfilePhotoRepository {
