@@ -16,6 +16,7 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.Autocomplete;
 import com.vaadin.flow.component.textfield.PasswordField;
 import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.data.value.ValueChangeMode;
 import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.PageTitle;
@@ -42,12 +43,15 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         usernameField.setRequired(true);
         usernameField.setId("login-username");
         usernameField.setAutocomplete(Autocomplete.USERNAME);
+        // Kirim nilai ke server setiap kali diketik, agar login lewat otomasi (klik tanpa blur) tetap terbaca.
+        usernameField.setValueChangeMode(ValueChangeMode.EAGER);
         usernameField.getElement().setProperty("name", "username");
 
         PasswordField passwordField = new PasswordField("Password");
         passwordField.setRequired(true);
         passwordField.setId("login-password");
         passwordField.setAutocomplete(Autocomplete.CURRENT_PASSWORD);
+        passwordField.setValueChangeMode(ValueChangeMode.EAGER);
         passwordField.getElement().setProperty("name", "password");
 
         Checkbox rememberUsername = new Checkbox("Ingat username di perangkat ini");
