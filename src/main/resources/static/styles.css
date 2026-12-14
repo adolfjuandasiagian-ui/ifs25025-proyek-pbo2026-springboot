@@ -210,6 +210,363 @@ vaadin-drawer-toggle.app-drawer-toggle {
     line-height: 1.5;
 }
 
+.login-page {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: clamp(1.25rem, 4vw, 3.25rem);
+    background:
+        radial-gradient(ellipse at 9% 12%, rgb(105 117 223 / 9%), transparent 30rem),
+        #f7f7fb;
+    color: #292a34;
+    --lumo-primary-color: #6975df;
+    --lumo-primary-text-color: #535fc6;
+    --lumo-border-radius-m: 12px;
+}
+
+.login-shell {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 4vh, 2.75rem);
+    width: min(100%, 1120px);
+    margin: 0 auto;
+}
+
+.login-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.login-brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.55rem;
+    height: 2.55rem;
+    border-radius: 0.85rem;
+    background: linear-gradient(145deg, #7776ed, #535fc6);
+    box-shadow: 0 8px 18px rgb(83 95 198 / 22%);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 850;
+    letter-spacing: -0.04em;
+}
+
+.login-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+}
+
+.login-brand-text span:first-child {
+    color: #37334f;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+}
+
+.login-brand-text span:last-child {
+    color: #858391;
+    font-size: 0.72rem;
+}
+
+.login-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
+    align-items: stretch;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.login-welcome-panel {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 600px;
+    overflow: hidden;
+    padding: clamp(2rem, 5vw, 4.5rem);
+    border: 1px solid rgb(255 255 255 / 55%);
+    border-radius: 30px;
+    background:
+        radial-gradient(circle at 85% 13%, rgb(189 188 255 / 28%), transparent 15rem),
+        linear-gradient(145deg, #383a79 0%, #555fbb 50%, #7479df 100%);
+    box-shadow: 0 26px 70px rgb(61 65 139 / 19%);
+    color: #fff;
+}
+
+.login-welcome-panel::before,
+.login-welcome-panel::after {
+    position: absolute;
+    width: 23rem;
+    height: 23rem;
+    border: 1px solid rgb(255 255 255 / 13%);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+}
+
+.login-welcome-panel::before {
+    top: -13rem;
+    right: -9rem;
+}
+
+.login-welcome-panel::after {
+    right: -12rem;
+    bottom: -16rem;
+    width: 30rem;
+    height: 30rem;
+}
+
+.login-eyebrow {
+    z-index: 1;
+    width: fit-content;
+    margin-bottom: 1.25rem;
+    padding: 0.52rem 0.8rem;
+    border: 1px solid rgb(255 255 255 / 25%);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 10%);
+    color: #e4e6ff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.login-welcome-title {
+    z-index: 1;
+    max-width: 12ch;
+    margin: 0;
+    color: #fff;
+    font-size: clamp(2.4rem, 5vw, 4.1rem);
+    font-weight: 780;
+    letter-spacing: -0.065em;
+    line-height: 1.04;
+    white-space: pre-line;
+}
+
+.login-welcome-description {
+    z-index: 1;
+    max-width: 38ch;
+    margin: 1.2rem 0 0;
+    color: rgb(245 246 255 / 82%);
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+.login-safety-artwork {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 230px;
+    margin-top: 1.2rem;
+}
+
+.login-safety-orbit {
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    border: 1px solid rgb(255 255 255 / 19%);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 26px rgb(255 255 255 / 5%),
+        0 0 0 54px rgb(255 255 255 / 4%);
+    animation: login-orbit-pulse 5s ease-in-out infinite;
+}
+
+.login-safety-card {
+    z-index: 1;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 3.2rem 1fr;
+    align-items: center;
+    column-gap: 0.85rem;
+    width: min(100%, 310px);
+    padding: 1.1rem 1.2rem;
+    border: 1px solid rgb(255 255 255 / 52%);
+    border-radius: 20px;
+    background: rgb(255 255 255 / 94%);
+    box-shadow: 0 22px 50px rgb(25 27 82 / 22%);
+    color: #37334f;
+    transform: rotate(-3deg);
+    animation: login-card-float 6s ease-in-out infinite;
+}
+
+.login-safety-check {
+    display: inline-flex;
+    grid-row: span 2;
+    align-items: center;
+    justify-content: center;
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 1.1rem;
+    background: #e9f8f1;
+    color: #16865b;
+    font-size: 1.65rem;
+    font-weight: 800;
+}
+
+.login-safety-status {
+    align-self: end;
+    font-size: 0.92rem;
+    font-weight: 800;
+}
+
+.login-safety-detail {
+    align-self: start;
+    margin-top: 0.18rem;
+    color: #777583;
+    font-size: 0.75rem;
+}
+
+.login-safety-note {
+    position: absolute;
+    right: 2%;
+    bottom: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.62rem 0.78rem;
+    border: 1px solid rgb(255 255 255 / 20%);
+    border-radius: 12px;
+    background: rgb(42 46 106 / 36%);
+    color: #f3f3ff;
+    font-size: 0.72rem;
+    font-weight: 650;
+    backdrop-filter: blur(12px);
+}
+
+.login-safety-note span:first-child {
+    color: #c9cbff;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.login-panel {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.05rem;
+    align-self: center;
+    width: 100%;
+    max-width: 470px;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: 1px solid #eeedf3;
+    border-radius: 26px;
+    background: rgb(255 255 255 / 96%);
+    box-shadow: 0 22px 65px rgb(50 47 94 / 8%);
+}
+
+.login-form-title {
+    margin: 0;
+    color: #302f3c;
+    font-size: clamp(1.5rem, 3vw, 1.9rem);
+    font-weight: 780;
+    letter-spacing: -0.045em;
+}
+
+.login-form-description {
+    margin: -0.7rem 0 0.35rem;
+    color: #777583;
+    font-size: 0.9rem;
+    line-height: 1.55;
+}
+
+.login-panel vaadin-text-field,
+.login-panel vaadin-password-field {
+    width: 100%;
+    --vaadin-input-field-border-radius: 11px;
+}
+
+.login-panel vaadin-text-field::part(input-field),
+.login-panel vaadin-password-field::part(input-field) {
+    min-height: 3.2rem;
+    border: 1px solid #e8e7ef;
+    background: #fbfbfd;
+    box-shadow: none;
+    transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+.login-panel vaadin-text-field:focus-within::part(input-field),
+.login-panel vaadin-password-field:focus-within::part(input-field) {
+    border-color: #858af0;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgb(105 117 223 / 13%);
+}
+
+.login-panel vaadin-text-field::part(label),
+.login-panel vaadin-password-field::part(label) {
+    color: #484755;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.login-remember-option {
+    margin-top: 0;
+}
+
+.login-remember-hint {
+    margin: -0.7rem 0 0;
+    padding-left: 1.9rem;
+    font-size: 0.74rem;
+}
+
+vaadin-button.login-submit {
+    min-height: 3.15rem;
+    margin-top: 0.15rem;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #626bd2, #7776ed);
+    box-shadow: 0 9px 20px rgb(94 103 205 / 23%);
+    color: #fff;
+    font-size: 0.92rem;
+    font-weight: 750;
+    transition: box-shadow 150ms ease, transform 150ms ease;
+}
+
+vaadin-button.login-submit:hover {
+    box-shadow: 0 12px 24px rgb(94 103 205 / 30%);
+    transform: translateY(-1px);
+}
+
+.login-register-link {
+    align-self: center;
+    margin-top: 0.1rem;
+    color: #575fc1;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.login-register-link:hover {
+    color: #41499f;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@keyframes login-orbit-pulse {
+    0%, 100% {
+        opacity: 0.72;
+        transform: scale(0.97);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.04);
+    }
+}
+
+@keyframes login-card-float {
+    0%, 100% {
+        transform: translateY(3px) rotate(-3deg);
+    }
+    50% {
+        transform: translateY(-7px) rotate(-1deg);
+    }
+}
+
 vaadin-vertical-layout.app-page {
     box-sizing: border-box;
     width: 100%;
@@ -925,6 +1282,66 @@ vaadin-upload.profile-photo-upload {
 }
 
 @media (max-width: 600px) {
+    .login-page {
+        padding: 1.1rem;
+    }
+
+    .login-shell {
+        gap: 1.25rem;
+    }
+
+    .login-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    .login-welcome-panel {
+        min-height: auto;
+        padding: 1.65rem 1.5rem 1.25rem;
+        border-radius: 23px;
+    }
+
+    .login-welcome-title {
+        font-size: clamp(2.1rem, 10vw, 3rem);
+    }
+
+    .login-welcome-description {
+        margin-top: 0.85rem;
+        font-size: 0.9rem;
+    }
+
+    .login-safety-artwork {
+        min-height: 150px;
+        margin-top: 0.55rem;
+    }
+
+    .login-safety-orbit {
+        width: 145px;
+        height: 145px;
+    }
+
+    .login-safety-card {
+        width: min(100%, 280px);
+        padding: 0.85rem 1rem;
+    }
+
+    .login-safety-check {
+        width: 2.7rem;
+        height: 2.7rem;
+    }
+
+    .login-safety-note {
+        right: 0;
+        bottom: -0.1rem;
+        font-size: 0.64rem;
+    }
+
+    .login-panel {
+        gap: 0.9rem;
+        padding: 1.5rem;
+        border-radius: 22px;
+    }
+
     vaadin-vertical-layout.app-page {
         padding: 1.25rem 1rem;
     }
@@ -966,5 +1383,46 @@ vaadin-upload.profile-photo-upload {
 
     vaadin-vertical-layout.history-result-detail {
         max-width: calc(100vw - 3rem);
+    }
+}
+
+@media (min-width: 601px) and (max-width: 760px) {
+    .login-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .login-welcome-panel {
+        min-height: 430px;
+    }
+
+    .login-panel {
+        max-width: 560px;
+    }
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+    .login-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(310px, 0.95fr);
+        gap: 1rem;
+    }
+
+    .login-welcome-panel {
+        min-height: 550px;
+        padding: 2rem;
+    }
+
+    .login-panel {
+        padding: 1.75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-safety-orbit,
+    .login-safety-card {
+        animation: none;
+    }
+
+    vaadin-button.login-submit {
+        transition: none;
     }
 }
