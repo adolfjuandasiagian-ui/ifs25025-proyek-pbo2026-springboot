@@ -26,10 +26,9 @@ vaadin-app-layout.app-shell {
 
 vaadin-app-layout.app-shell::part(drawer) {
     box-sizing: border-box;
-    padding: 1rem 0.85rem;
-    border-right: 1px solid #e9e7ed;
-    background: #fff;
-    box-shadow: 4px 0 18px rgb(41 42 52 / 3%);
+    padding: 1.15rem 0.95rem;
+    border-right: 0;
+    background: transparent;
 }
 
 vaadin-app-layout.app-shell::part(navbar) {
@@ -50,6 +49,13 @@ vaadin-app-layout.app-shell::part(content) {
 .app-sidebar {
     box-sizing: border-box;
     gap: 0.85rem;
+    padding: 0.75rem;
+    border: 1px solid rgb(105 117 223 / 18%);
+    border-radius: 26px;
+    background: linear-gradient(155deg, #fff 0%, #fdfcff 100%);
+    box-shadow:
+        0 22px 52px rgb(41 42 52 / 17%),
+        0 4px 14px rgb(83 95 198 / 9%);
 }
 
 .sidebar-brand {

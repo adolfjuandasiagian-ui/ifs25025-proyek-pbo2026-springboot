@@ -201,3 +201,5 @@ public class EdukasiView extends VerticalLayout {
                     "Konfirmasi melalui kontak resmi yang kamu cari sendiri.",
                     "Minta bantuan orang tepercaya jika masih ragu.");
         };
+    }
+}

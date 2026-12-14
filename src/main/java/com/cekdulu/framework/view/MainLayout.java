@@ -143,7 +143,7 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver, AfterN
     @Override
     public void afterNavigation(AfterNavigationEvent event) {
         if (authSession.currentUser().isPresent()) {
-            getElement().executeJs("if (window.innerWidth > 800) this.drawerOpened = true;");
+            getElement().executeJs("this.drawerOpened = window.innerWidth > 1024;");
         }
     }
 }
