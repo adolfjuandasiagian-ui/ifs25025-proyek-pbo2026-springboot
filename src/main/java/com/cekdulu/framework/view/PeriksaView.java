@@ -29,7 +29,7 @@ import com.vaadin.flow.server.VaadinSession;
 
 @Route(value = "periksa", layout = MainLayout.class)
 @PageTitle("Periksa | Cek Dulu")
-public class PeriksaView extends VerticalLayout {
+public class PeriksaView extends MainContentLayout {
     private static final Logger LOGGER = Logger.getLogger(PeriksaView.class.getName());
 
     public PeriksaView(PeriksaUseCase periksaUseCase, AuthSession authSession) {

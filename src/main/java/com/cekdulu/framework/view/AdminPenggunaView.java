@@ -22,7 +22,7 @@ import com.vaadin.flow.router.Route;
 
 @Route(value = "admin/pengguna", layout = MainLayout.class)
 @PageTitle("Pengguna | Cek Dulu")
-public class AdminPenggunaView extends VerticalLayout implements BeforeEnterObserver {
+public class AdminPenggunaView extends MainContentLayout implements BeforeEnterObserver {
     private static final DateTimeFormatter DATE_FORMAT =
             DateTimeFormatter.ofPattern("dd MMM yyyy, HH:mm", Locale.forLanguageTag("id-ID"))
                     .withZone(ZoneId.systemDefault());

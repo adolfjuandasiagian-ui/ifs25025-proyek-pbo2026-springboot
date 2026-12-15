@@ -1,5 +1,6 @@
 package com.cekdulu.framework.view;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 
@@ -10,6 +11,7 @@ import org.junit.jupiter.api.Test;
 
 import com.cekdulu.framework.auth.AuthSession;
 import com.cekdulu.framework.view.auth.LoginView;
+import com.cekdulu.framework.view.auth.RegisterView;
 import com.cekdulu.usecase.AuthUseCase;
 import com.github.mvysny.kaributesting.v10.MockVaadin;
 import com.vaadin.flow.component.Component;
@@ -29,6 +31,7 @@ class AuthViewsKaribuTest {
 
         LoginView loginView = new LoginView(mock(AuthUseCase.class), mock(AuthSession.class));
 
+        assertEquals("main", loginView.getElement().getAttribute("role"));
         assertTrue(componentsWithin(loginView)
                 .filter(TextField.class::isInstance)
                 .map(TextField.class::cast)
@@ -41,6 +44,15 @@ class AuthViewsKaribuTest {
                 .filter(Button.class::isInstance)
                 .map(Button.class::cast)
                 .anyMatch(button -> button.getId().orElse("").equals("login-submit")));
+    }
+
+    @Test
+    void registrationViewExposesMainLandmark() {
+        MockVaadin.setup();
+
+        RegisterView registerView = new RegisterView(mock(AuthUseCase.class), mock(AuthSession.class));
+
+        assertEquals("main", registerView.getElement().getAttribute("role"));
     }
 
     private static Stream<Component> componentsWithin(Component parent) {

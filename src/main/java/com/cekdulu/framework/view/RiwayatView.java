@@ -30,7 +30,7 @@ import com.vaadin.flow.router.Route;
 
 @Route(value = "riwayat", layout = MainLayout.class)
 @PageTitle("Riwayat | Cek Dulu")
-public class RiwayatView extends VerticalLayout {
+public class RiwayatView extends MainContentLayout {
     private static final DateTimeFormatter FORMAT_WAKTU =
             DateTimeFormatter.ofPattern("dd MMM yyyy, HH:mm", Locale.forLanguageTag("id-ID"))
                     .withZone(ZoneId.systemDefault());

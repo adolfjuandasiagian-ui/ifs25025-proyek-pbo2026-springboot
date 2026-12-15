@@ -18,7 +18,7 @@ import com.vaadin.flow.server.VaadinSession;
 
 @Route(value = "hasil", layout = MainLayout.class)
 @PageTitle("Hasil | Cek Dulu")
-public class HasilView extends VerticalLayout implements BeforeEnterObserver {
+public class HasilView extends MainContentLayout implements BeforeEnterObserver {
     public HasilView() {
         setWidthFull();
         setPadding(true);

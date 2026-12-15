@@ -19,7 +19,7 @@ import com.vaadin.flow.router.Route;
 
 @Route(value = "", layout = MainLayout.class)
 @PageTitle("Beranda | Cek Dulu")
-public class HomeView extends VerticalLayout {
+public class HomeView extends MainContentLayout {
 
     public HomeView(AuthSession authSession, RiwayatUseCase riwayatUseCase) {
         setWidthFull();

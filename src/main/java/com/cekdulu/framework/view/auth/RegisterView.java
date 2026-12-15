@@ -3,6 +3,7 @@ package com.cekdulu.framework.view.auth;
 import com.cekdulu.domain.entity.Role;
 import com.cekdulu.domain.exception.DomainException;
 import com.cekdulu.framework.auth.AuthSession;
+import com.cekdulu.framework.view.MainContentLayout;
 import com.cekdulu.usecase.AuthUseCase;
 
 import com.vaadin.flow.component.UI;
@@ -22,7 +23,7 @@ import com.vaadin.flow.router.BeforeEnterObserver;
 
 @Route("register")
 @PageTitle("Daftar | Cek Dulu")
-public class RegisterView extends VerticalLayout implements BeforeEnterObserver {
+public class RegisterView extends MainContentLayout implements BeforeEnterObserver {
     private final AuthUseCase authUseCase;
     private final AuthSession authSession;
 

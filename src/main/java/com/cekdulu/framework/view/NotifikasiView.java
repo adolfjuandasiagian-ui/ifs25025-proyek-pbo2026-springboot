@@ -16,7 +16,7 @@ import com.vaadin.flow.router.Route;
 
 @Route(value = "notifikasi", layout = MainLayout.class)
 @PageTitle("Notifikasi | Cek Dulu")
-public class NotifikasiView extends VerticalLayout {
+public class NotifikasiView extends MainContentLayout {
     private final NotifikasiUseCase notifikasiUseCase;
     private final User user;
 

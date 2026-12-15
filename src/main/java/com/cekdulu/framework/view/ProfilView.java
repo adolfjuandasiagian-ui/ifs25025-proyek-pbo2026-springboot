@@ -29,7 +29,7 @@ import com.vaadin.flow.server.streams.UploadHandler;
 
 @Route(value = "profil", layout = MainLayout.class)
 @PageTitle("Profil | Cek Dulu")
-public class ProfilView extends VerticalLayout {
+public class ProfilView extends MainContentLayout {
     public ProfilView(AuthSession authSession, ProfilUseCase profilUseCase) {
         setWidthFull();
         setPadding(true);

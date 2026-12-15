@@ -23,7 +23,7 @@ import com.vaadin.flow.router.Route;
 
 @Route(value = "admin/pola", layout = MainLayout.class)
 @PageTitle("Pola penipuan | Cek Dulu")
-public class AdminPolaView extends VerticalLayout implements BeforeEnterObserver {
+public class AdminPolaView extends MainContentLayout implements BeforeEnterObserver {
     private final AuthSession authSession;
     private final PolaUseCase polaUseCase;
     private final Grid<PolaPenipuan> grid = new Grid<>(PolaPenipuan.class, false);

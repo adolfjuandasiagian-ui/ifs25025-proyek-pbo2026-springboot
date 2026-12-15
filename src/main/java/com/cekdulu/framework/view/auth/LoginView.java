@@ -2,6 +2,7 @@ package com.cekdulu.framework.view.auth;
 
 import com.cekdulu.domain.exception.DomainException;
 import com.cekdulu.framework.auth.AuthSession;
+import com.cekdulu.framework.view.MainContentLayout;
 import com.cekdulu.usecase.AuthUseCase;
 
 import com.vaadin.flow.component.Key;
@@ -27,7 +28,7 @@ import com.vaadin.flow.router.Route;
 
 @Route("login")
 @PageTitle("Masuk | Cek Dulu")
-public class LoginView extends VerticalLayout implements BeforeEnterObserver {
+public class LoginView extends MainContentLayout implements BeforeEnterObserver {
     private static final String REMEMBERED_USERNAME_KEY = "cekdulu.rememberedUsername";
 
     private final AuthUseCase authUseCase;

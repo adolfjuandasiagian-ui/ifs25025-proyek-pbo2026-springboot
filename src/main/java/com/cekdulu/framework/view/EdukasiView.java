@@ -27,7 +27,7 @@ import com.vaadin.flow.router.Route;
 
 @Route(value = "edukasi", layout = MainLayout.class)
 @PageTitle("Edukasi | Cek Dulu")
-public class EdukasiView extends VerticalLayout {
+public class EdukasiView extends MainContentLayout {
     private final List<KartuEdukasi> cards;
     private final TextField search = new TextField();
     private final Select<JenisPenipuan> categoryFilter = new Select<>();
